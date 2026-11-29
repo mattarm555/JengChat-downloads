@@ -34,6 +34,7 @@ Red and gold are the app's own accents. Red marks the one action (download) and 
 - **Frame:** 8px gold gradient border around every screenshot (5px on phones); the image zooms to 1.025 on hover.
 - **Button:** ink fill with an inset gold hairline; lifts 2px on hover and presses to 0.98. The main download button is red. The nav uses a small outlined gold variant.
 - **Live panel:** bordered baize box with a server dot (green online, red offline, grey unknown), the count in Cormorant, and one chip per player with an initial on a colour chosen from the name.
+- **JengParty section:** a 5:7 split before the download section, then a pair of minigame screenshots. Its own download uses the ink button (red stays JengChat's one action) and reads `party/release.json`; the version, size and checksum sit under it in small print.
 - **Matchbook:** a red cover strip with the wordmark set vertically, then install notes as a definition list (already installed, the Windows warning, the checksum).
 
 ## Layout and motion

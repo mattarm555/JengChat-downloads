@@ -94,8 +94,12 @@ class PartyRelease(unittest.TestCase):
     def test_assets_from_elsewhere_are_refused(self):
         self.refused(origin="https://github.com/someone/else/releases/download/")
 
-    def test_no_pilot_waiver_exists_for_jengparty(self):
+    def test_pilot_waiver_is_for_0_2_0_beta_1_only(self):
         self.refused(pilot_check="waived")
+        rel, fetch = release("party-v0.2.0-beta.1", party_files())
+        with self.assertRaises(ValueError) as caught:
+            pd.verify_party(rel, fetch, "waived")
+        self.assertNotIn("No pilot waiver", str(caught.exception))
 
 
 class LiveSite(unittest.TestCase):

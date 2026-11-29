@@ -129,6 +129,9 @@ h2{font-size:clamp(2.4rem,4.6vw,4rem);color:var(--gold);font-weight:500}
 .deal__c{--dx:0;--dy:80px;--rot:-3deg;--delay:.24s}
 
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.party__get{margin-top:32px}
+.party__sum{margin-top:8px;font-size:.82rem;color:var(--cream-dim);overflow-wrap:anywhere;max-width:44ch}
+.party__sum code{color:var(--card)}
 
 /* download */
 .getit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}

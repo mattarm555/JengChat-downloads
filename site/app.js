@@ -34,6 +34,30 @@ const RELEASES = '/mattarm555/JengChat-downloads/releases/';
   }
 })();
 
+// JengParty: its own installer, from party/release.json (also written by publish_delivery.py).
+(async () => {
+  const button = $('party-button');
+  if (!button) return;
+  try {
+    const response = await fetch('party/release.json', { cache: 'no-store' });
+    if (!response.ok) throw Error('Release unavailable');
+    const info = await response.json();
+    const download = new URL(info.installer);
+    if (download.origin !== 'https://github.com' || !download.pathname.startsWith(RELEASES + 'download/party-v'))
+      throw Error('Invalid installer link');
+    const file = decodeURIComponent(download.pathname.split('/').pop());
+    const size = Number.isFinite(info.size) ? ' · ' + Math.round(info.size / 1048576) + ' MB' : '';
+    button.href = download.href;
+    button.hidden = false;
+    $('party-label').textContent = 'Download ' + file;
+    $('party-status').textContent = 'Version ' + info.version + size + ' · Windows 10 and 11, 64-bit · free. JengParty updates itself from its menu.';
+    $('party-checksum').textContent = info.sha256;
+    $('party-sum').hidden = false;
+  } catch {
+    $('party-status').textContent = "The JengParty download isn't available right now. Try this page again in a little while.";
+  }
+})();
+
 // Live status: an https feed returning
 // {"server":"online"|"offline","players":["name",...] or null,"updated":"ISO time"}.
 (() => {

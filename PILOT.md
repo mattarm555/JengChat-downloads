@@ -29,4 +29,9 @@ For JengParty 0.2.0-beta.1 the owner waived the second-machine pilot on
 simulated PCs (1 room and 4 rooms, everyone in step; JengParty `LOAD_TEST.md`),
 and the portable build passed `--smoke`, but no second machine has installed,
 updated or played it. Later versions need the pilot again.
+For JengParty 0.2.0-beta.3 the owner waived the second-machine pilot on
+2026-11-29. It is 0.2.0-beta.2, which passed the pilot on the owner's laptop,
+plus a volume slider. The slider's levels passed the rules tests (1088 checks),
+but test runs are muted: nobody has heard the levels, and no second machine has
+installed or updated this build. Later versions need the pilot again.
 Production deployment must retain pilot/source.txt as a pointer to the normal release.

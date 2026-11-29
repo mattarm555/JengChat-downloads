@@ -7,7 +7,8 @@ PARTY_FEED=SITE+'party/'
 PARTY_CHANNEL='party-win-x64'
 # Owner-approved one-time second-machine pilot waivers for JengParty tags. 0.2.0-beta.1 was waived on 2026-11-28:
 # its online play was checked over the internet against the live server with simulated PCs, not on a second machine.
-PARTY_WAIVERS=('party-v0.2.0-beta.1',)
+# 0.2.0-beta.3 was waived on 2026-11-29: it is the piloted 0.2.0-beta.2 plus a volume slider, checked by the rules tests only.
+PARTY_WAIVERS=('party-v0.2.0-beta.1','party-v0.2.0-beta.3')
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'JengChat-delivery'}),timeout=120) as r: return r.read()
 def release_of(tag):

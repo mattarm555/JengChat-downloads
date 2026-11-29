@@ -5,7 +5,9 @@ SITE='https://mattarm555.github.io/JengChat-downloads/'
 # JengParty (its own private source repo) is published here too, under party/ with party-v<version> tags.
 PARTY_FEED=SITE+'party/'
 PARTY_CHANNEL='party-win-x64'
-PARTY_WAIVERS=()  # owner-approved one-time second-machine pilot waivers for JengParty tags: none
+# Owner-approved one-time second-machine pilot waivers for JengParty tags. 0.2.0-beta.1 was waived on 2026-11-28:
+# its online play was checked over the internet against the live server with simulated PCs, not on a second machine.
+PARTY_WAIVERS=('party-v0.2.0-beta.1',)
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'JengChat-delivery'}),timeout=120) as r: return r.read()
 def release_of(tag):

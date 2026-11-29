@@ -11,6 +11,11 @@ on:
         required: true
         default: false
         type: boolean
+      party_v020_beta1_pilot_waived:
+        description: Owner-approved one-time second-machine pilot waiver for party-v0.2.0-beta.1 only
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -18,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ inputs.pilot_accepted && startsWith(inputs.tag, 'party-v') }}
+    if: ${{ startsWith(inputs.tag, 'party-v') && (inputs.pilot_accepted || (inputs.tag == 'party-v0.2.0-beta.1' && inputs.party_v020_beta1_pilot_waived)) }}
     runs-on: ubuntu-latest
     environment: friends-release
     permissions:
@@ -37,7 +42,8 @@ jobs:
       - name: Verify public assets and generate one page/feed deployment
         env:
           TAG: ${{ inputs.tag }}
-        run: python3 tools/publish_delivery.py --party-tag "$TAG" --party-pilot-check passed --template site --output _site
+          PILOT: ${{ inputs.pilot_accepted && 'passed' || 'waived' }}
+        run: python3 tools/publish_delivery.py --party-tag "$TAG" --party-pilot-check "$PILOT" --template site --output _site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: _site

@@ -24,4 +24,9 @@ For 3.0.0-beta.2 the owner waived the second-machine pilot and settings check on
 2026-11-25. The local `verify_updates.py` passed 13/13 on development builds of
 the same source; no second machine has installed or updated it. Later versions
 need the pilot again.
+For JengParty 0.2.0-beta.1 the owner waived the second-machine pilot on
+2026-11-28. Its online play passed over the internet against the live server with
+simulated PCs (1 room and 4 rooms, everyone in step; JengParty `LOAD_TEST.md`),
+and the portable build passed `--smoke`, but no second machine has installed,
+updated or played it. Later versions need the pilot again.
 Production deployment must retain pilot/source.txt as a pointer to the normal release.
